@@ -1,0 +1,138 @@
+{
+  "users": [
+    {
+      "id": "u001",
+      "name": "Lucian Bellini",
+      "email": "lucian.bellini@gmail.com",
+      "profile": {
+        "username": "lucianbell",
+        "bio": "Apaixonado por tecnologia e café.",
+        "image": "https://esse_link_nao_existe.com/profiles/u001.jpg",
+        "joined_at": "2025-01-15T10:32:00Z"
+      },
+      "followers": [
+        { "id": "u002", "username": "shaolind_matador_de_porco" },
+        { "id": "u003", "username": "pedrinho_youtube123" }
+      ],
+      "following": [
+        { "id": "u004", "username": "bicalica" },
+        { "id": "u005", "username": "carloslima" }
+      ],
+      "posts": [
+        {
+          "id": "p001",
+          "content": "Primeiro post no xwitter! 🚀",
+          "created_at": "2025-02-01T14:20:00Z",
+          "engagement": {
+            "likes": [
+              { "id": "u002", "username": "shaolind_matador_de_porco" },
+              { "id": "u004", "username": "bicalica" }
+            ],
+            "comments": [
+              {
+                "id": "c001",
+                "author": { "id": "u003", "username": "pedrinho_youtube123" },
+                "content": "Parabéns pelo primeiro post!",
+                "created_at": "2025-02-01T15:05:00Z"
+              },
+              {
+                "id": "c002",
+                "author": { "id": "u005", "username": "carloslima" },
+                "content": "Bem-vindo chefia!",
+                "created_at": "2025-02-01T15:10:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p002",
+          "content": "Guitar Hero 3 é o melhor gh. Quem discorda pode dar like aqui :)",
+          "created_at": "2025-02-03T09:45:00Z",
+          "engagement": {
+            "likes": [],
+            "comments": []
+          }
+        }
+      ],
+      "liked_posts": [
+        {
+          "post_id": "p010",
+          "author": { "id": "u004", "username": "bicalica" },
+          "content": "Hoje o sol tá lindo! ☀️",
+          "created_at": "2025-02-04T08:15:00Z"
+        },
+        {
+          "post_id": "p012",
+          "author": { "id": "u005", "username": "carloslima" },
+          "content": "Finalmente terminei aquele projeto!",
+          "created_at": "2025-02-05T18:42:00Z"
+        }
+      ]
+    },
+    {
+      "id": "u006",
+      "name": "Denji Hayakawa",
+      "email": "denji.chainsawman@example.com",
+      "profile": {
+        "username": "DenjiChainsawman",
+        "bio": "Eu só quero comer pão com geleia e caçar demônios.",
+        "image": "https://esse_link_nao_existe.com/profiles/u006.jpg",
+        "joined_at": "2025-01-20T12:00:00Z"
+      },
+      "followers": [
+        { "id": "u001", "username": "lucianbell" },
+        { "id": "u005", "username": "carloslima" }
+      ],
+      "following": [
+        { "id": "u003", "username": "pedrinho_youtube123" },
+        { "id": "u004", "username": "bicalica" }
+      ],
+      "posts": [
+        {
+          "id": "p010",
+          "content": "Hoje o sol tá lindo! ☀️",
+          "created_at": "2025-02-04T08:15:00Z",
+          "engagement": {
+            "likes": [
+              { "id": "u001", "username": "lucianbell" },
+              { "id": "u005", "username": "carloslima" }
+            ],
+            "comments": [
+              {
+                "id": "c010",
+                "author": { "id": "u004", "username": "bicalica" },
+                "content": "Verdade! Tá perfeito para um passeio.",
+                "created_at": "2025-02-04T08:45:00Z"
+              }
+            ]
+          }
+        },
+        {
+          "id": "p011",
+          "content": "Pão com geleia é a melhor refeição do mundo.",
+          "created_at": "2025-02-06T07:30:00Z",
+          "engagement": {
+            "likes": [
+              { "id": "u003", "username": "pedrinho_youtube123" }
+            ],
+            "comments": []
+          }
+        }
+      ],
+      "liked_posts": [
+        {
+          "post_id": "p002",
+          "author": { "id": "u001", "username": "lucianbell" },
+          "content": "Guitar Hero 3 é o melhor gh. Quem discorda pode dar like aqui :)",
+          "created_at": "2025-02-03T09:45:00Z"
+        },
+        {
+          "post_id": "p015",
+          "author": { "id": "u004", "username": "bicalica" },
+          "content": "Acabei de zerar Dark Souls sem morrer. Recebi também meu certificado do curso 'Como mentir bem' na udemy.",
+          "created_at": "2025-02-07T21:15:00Z"
+        }
+      ]
+    }
+  ]
+}

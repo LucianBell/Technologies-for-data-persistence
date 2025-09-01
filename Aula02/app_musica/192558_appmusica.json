@@ -1,0 +1,150 @@
+{
+  "users": [
+    {
+      "id": "u001",
+      "name": "Lucian Bellini",
+      "email": "lucian.bellini@gmail.com",
+      "username": "lucianbell"
+    },
+    {
+      "id": "u002",
+      "name": "Denji Hayakawa",
+      "email": "denji.chainsawman@example.com",
+      "username": "denjichainsaw"
+    }
+  ],
+  "artists": [
+    {
+      "id": "a001",
+      "name": "Pink Floyd",
+      "genre": "Rock Progressivo",
+      "country": "Reino Unido",
+      "formed_in": 1965,
+      "albums": [
+        {
+          "id": "al001",
+          "title": "The Dark Side of the Moon",
+          "release_year": 1973,
+          "cover_image": "https://link_inexistente.com/albums/al001.jpg",
+          "tracks": [
+            {
+              "id": "t001",
+              "title": "Speak to Me",
+              "duration": "1:30"
+            },
+            {
+              "id": "t002",
+              "title": "Time",
+              "duration": "6:53"
+            },
+            {
+              "id": "t003",
+              "title": "Money",
+              "duration": "6:22"
+            }
+          ]
+        },
+        {
+          "id": "al002",
+          "title": "Wish You Were Here",
+          "release_year": 1975,
+          "cover_image": "https://link_inexistente.com/albums/al002.jpg",
+          "tracks": [
+            {
+              "id": "t004",
+              "title": "Shine On You Crazy Diamond (Parte I-V)",
+              "duration": "13:32"
+            },
+            {
+              "id": "t005",
+              "title": "Wish You Were Here",
+              "duration": "5:40"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a002",
+      "name": "Led Zeppelin",
+      "genre": "Rock",
+      "country": "Reino Unido",
+      "formed_in": 1968,
+      "albums": [
+        {
+          "id": "al003",
+          "title": "Led Zeppelin IV",
+          "release_year": 1971,
+          "cover_image": "https://link_inexistente.com/albums/al003.jpg",
+          "tracks": [
+            {
+              "id": "t006",
+              "title": "Black Dog",
+              "duration": "4:54"
+            },
+            {
+              "id": "t007",
+              "title": "Stairway to Heaven",
+              "duration": "8:02"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "playlists": [
+    {
+      "id": "p001",
+      "name": "Clássicos do Rock",
+      "description": "Os maiores clássicos do rock de todos os tempos.",
+      "created_by": { "id": "u001", "username": "lucianbell" },
+      "created_at": "2025-02-10T14:30:00Z",
+      "tracks": [
+        {
+          "track_id": "t002",
+          "title": "Time",
+          "artist": "Pink Floyd",
+          "album": "The Dark Side of the Moon",
+          "duration": "6:53"
+        },
+        {
+          "track_id": "t005",
+          "title": "Wish You Were Here",
+          "artist": "Pink Floyd",
+          "album": "Wish You Were Here",
+          "duration": "5:40"
+        },
+        {
+          "track_id": "t007",
+          "title": "Stairway to Heaven",
+          "artist": "Led Zeppelin",
+          "album": "Led Zeppelin IV",
+          "duration": "8:02"
+        }
+      ]
+    },
+    {
+      "id": "p002",
+      "name": "Som para Relaxar",
+      "description": "Faixas calmas para relaxar depois de um dia longo.",
+      "created_by": { "id": "u002", "username": "denjichainsaw" },
+      "created_at": "2025-02-11T20:15:00Z",
+      "tracks": [
+        {
+          "track_id": "t004",
+          "title": "Shine On You Crazy Diamond (Parte I-V)",
+          "artist": "Pink Floyd",
+          "album": "Wish You Were Here",
+          "duration": "13:32"
+        },
+        {
+          "track_id": "t005",
+          "title": "Wish You Were Here",
+          "artist": "Pink Floyd",
+          "album": "Wish You Were Here",
+          "duration": "5:40"
+        }
+      ]
+    }
+  ]
+}

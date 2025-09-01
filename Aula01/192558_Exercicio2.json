@@ -1,0 +1,45 @@
+{
+  "customers": [
+    { "customerId": 1, "name": "Alice Mendes" },
+    { "customerId": 2, "name": "Bruno Carvalho" },
+    { "customerId": 3, "name": "Carla Freitas" }
+  ],
+
+  "addresses": [
+    { "addressId": 101, "customerId": 1, "type": "billing",  "street": "R. das Flores 25",        "city": "São Paulo",       "state": "SP", "postCode": "01001-000" },
+    { "addressId": 102, "customerId": 1, "type": "shipping", "street": "Av. Paulista 900 Apto 32", "city": "São Paulo",       "state": "SP", "postCode": "01310-100" },
+
+    { "addressId": 201, "customerId": 2, "type": "billing",  "street": "Av. Independência 199",    "city": "Porto Alegre",    "state": "RS", "postCode": "90035-076" },
+
+    { "addressId": 301, "customerId": 3, "type": "billing",  "street": "R. da Liberdade 45",       "city": "Belo Horizonte",  "state": "MG", "postCode": "30140-010" },
+    { "addressId": 302, "customerId": 3, "type": "shipping", "street": "R. Paraíba 1550",          "city": "Belo Horizonte",  "state": "MG", "postCode": "30130-140" }
+  ],
+
+  "products": [
+    { "productId": 501, "name": "Mouse Gamer X7" },
+    { "productId": 502, "name": "Teclado Mecânico" },
+    { "productId": 503, "name": "Monitor 24'' FHD" }
+  ],
+
+  "orders": [
+    { "orderId": 9001, "customerId": 1, "billingAddressId": 101, "shippingAddressId": 102, "orderDate": "2025-08-04" },
+    { "orderId": 9002, "customerId": 2, "billingAddressId": 201, "shippingAddressId": 201, "orderDate": "2025-08-05" },
+    { "orderId": 9003, "customerId": 3, "billingAddressId": 301, "shippingAddressId": 302, "orderDate": "2025-08-06" }
+  ],
+
+  "orderItems": [
+    { "orderItemId": 1, "orderId": 9001, "productId": 501, "quantity": 2, "price": 129.90 },
+    { "orderItemId": 2, "orderId": 9001, "productId": 502, "quantity": 1, "price": 249.90 },
+
+    { "orderItemId": 3, "orderId": 9002, "productId": 503, "quantity": 1, "price": 899.00 },
+
+    { "orderItemId": 4, "orderId": 9003, "productId": 502, "quantity": 1, "price": 239.90 },
+    { "orderItemId": 5, "orderId": 9003, "productId": 503, "quantity": 1, "price": 879.00 }
+  ],
+
+  "payments": [
+    { "paymentId": 7001, "orderId": 9001, "ccInfo": "Visa 5789 3214 5478 4321",      "txnId": "PAY-9F1-A12", "amount": 509.70 },
+    { "paymentId": 7002, "orderId": 9002, "ccInfo": "Mastercard 6548 9875 5478 8765", "txnId": "PAY-9F2-B34", "amount": 899.00 },
+    { "paymentId": 7003, "orderId": 9003, "ccInfo": "Visa 1232 1414 5478 1111",       "txnId": "PAY-9F3-C56", "amount": 1118.90 }
+  ]
+}

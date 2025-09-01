@@ -1,0 +1,122 @@
+Considerando a coleção de telefones, realize as seguintes operações de manipulação:
+
+Como não recebi nenhuma coleção de telefones e não estou conseguindo acessar
+o servidor (conforme foi notificado ao professor) para checar se alguma coleção 
+foi disponibilizada, irei inventar meus próprios dados para realizar a atividade.
+
+PASSO 0 ADICIONAL. Criar uma coleção de telefones
+
+db.createCollection("telefones");
+db.telefones.insertMany([
+  { _id: 1, codacesso: 54, numero: "3456-7890", cidadeId: 1 }, // Passo Fundo
+  { _id: 2, codacesso: 51, numero: "2222-3333", cidadeId: 2 }, // Porto Alegre
+  { _id: 3, codacesso: 22, numero: "4444-5555", cidadeId: 3 }, // Campo dos Goytacazes
+  { _id: 4, codacesso: 63, numero: "6666-7777", cidadeId: 4 }, // Palmas
+  { _id: 5, codacesso: 47, numero: "217-6320", cidadeId: 5 }  // Blumenau
+]);
+
+1. Criar uma coleção de cidades através do script disponibilizado
+
+db.cidades.insertMany([
+  { _id: 1, nome: "Passo Fundo", estado: "Rio Grande do Sul", estadoSigla: "RS" },
+  { _id: 2, nome: "Porto Alegre", estado: "Rio Grande do Sul", estadoSigla: "RS" },
+  { _id: 3, nome: "Campo dos Goytacazes", estado: "Rio de Janeiro", estadoSigla: "RJ" },
+  { _id: 4, nome: "Palmas", estado: "Tocantins", estadoSigla: "TO" },
+  { _id: 5, nome: "Blumenau", estado: "Santa Catarina", estadoSigla: "SC" }
+]);
+
+2. Inserir 2 novos telefones em uma cidade do estado do RS (de sua escolha)
+
+const cidade = db.cidades.findOne({ nome: "Porto Alegre", estadoSigla: "RS" })
+db.telefones.insertMany([
+  { _id: 6, codacesso: 51, numero: "9876-1234", cidadeId: cidade._id },
+  { _id: 7, codacesso: 51, numero: "9123-4567", cidadeId: cidade._id }
+]);
+
+3. Modificar o telefone da cidade de Passo Fundo, RS
+
+db.telefones.updateOne({ cidadeId: 1 }, { $set: {numero: "3446-7990"} });
+
+4. Obter a sigla e o nome do estado que tem uma cidade chamada "Campo dos Goytacazes"
+
+db.cidades.findOne(
+    { nome: "Campo dos Goytacazes" },
+    { _id: 0, estado: 1, estadoSigla: 1 }
+);
+
+5. Obter o nome da cidade que possui codacesso = 47 e numero = "217-6320"
+
+db.telefones.aggregate([
+  { $match: { codacesso: 47, numero: "217-6320" } },
+  {
+    $lookup: {
+      from: "cidades",
+      localField: "cidadeId",
+      foreignField: "_id",
+      as: "cidade"
+    }
+  },
+  { $unwind: "$cidade" },
+  { $project: { _id: 0, nomeCidade: "$cidade.nome" } }
+]);
+
+6. Obter todos os telefones do estado de sigla TO
+
+db.telefones.aggregate([
+  {
+    $lookup: {
+      from: "cidades",
+      localField: "cidadeId",
+      foreignField: "_id",
+      as: "cidade"
+    }
+  },
+  { $unwind: "$cidade" },
+  { $match: { "cidade.estadoSigla": "TO" } },
+  {
+    $project: {
+      _id: 0,
+      codacesso: 1,
+      numero: 1,
+      cidade: "$cidade.nome"
+    }
+  }
+]);
+
+7. Contar quantos telefones há no estado de sigla RS
+
+db.telefones.aggregate([
+  {
+    $lookup: {
+      from: "cidades",
+      localField: "cidadeId",
+      foreignField: "_id",
+      as: "cidade"
+    }
+  },
+  { $unwind: "$cidade" },
+  { $match: { "cidade.estadoSigla": "RS" } },
+  { $count: "quantidadeTelefonesRS" }
+]);
+
+8. Adicionar ao estado do RS um atributo "dataAtualizacao", contendo a data de hoje.
+
+db.cidades.updateMany(
+  { estadoSigla: "RS" },
+  { $set: { dataAtualizacao: new Date() } }
+);
+
+9. Remover um telefone de uma cidade e estado de sua escolha.
+
+const c = db.cidades.findOne({ nome: "Palmas", estadoSigla: "TO" });
+
+db.telefones.deleteOne({
+  cidadeId: c._id,
+  numero: "6666-7777"
+});
+
+const e = db.cidades.findOne({ estadoSigla: "RJ" });
+
+db.telefones.deleteOne({
+  cidadeId: e._id
+});

@@ -1,0 +1,130 @@
+1. Com base no modelo desenvolvido, desenvolva os comandos para inserção de documentos de exemplo em uma coleção no MongoDB
+
+db.bands.insertMany([{
+    _id: 1,
+    banda: "Slayer",
+    genero: "Trash Metal",
+    origem: "Huntington Park, Califórnia",
+    pais: "EUA",
+    ano_formacao: 1982,
+    metal_god: true,
+    membros_atuais: [
+        "Kerry King",
+        "Tom Araya",
+        "Paul Bostaph",
+        "Gary Holt"
+    ]
+    },
+    {
+    _id: 2,
+    banda: "Megadeth",
+    genero: "Thrash Metal",
+    origem: "Los Angeles, Califórnia",
+    pais: "EUA",
+    ano_formacao: 1983,
+    metal_god: true,
+    membros_atuais: [
+        "Dave Mustaine",
+        "James LoMenzo",
+        "Teemu Mäntysaari",
+        "Kiko Loureiro",
+        "Dirk Verbeuren"
+    ]
+    },
+    {
+    _id: 3,
+    banda: "Katatonia",
+    genero: ["Doom", "Gothic", "Progressive Metal"],
+    origem: "Estocolmo",
+    pais: "Suécia",
+    ano_formacao: 1991,
+    metal_god: false,
+    membros_atuais: [
+        "Jonas Renkse",
+        "Anders Nyström",
+        "Niklas Sandin",
+        "Daniel Moilanen",
+        "Roger Öjersson"
+    ]
+}]);
+
+2. Desenvolva comandos de modificação de valores dos documentos já inseridos no banco de dados
+
+db.bands.updateOne(
+  { origem: "Estocolmo" },
+  { $set: { origem: "Stockholm" } }
+);
+
+db.bands.updateOne(
+  { banda: "Slayer" },
+  { $set: { ano_formacao: 1981 } }
+);
+
+db.bands.updateMany(
+  { pais: "EUA" },
+  { $set: { pais: "Estados Unidos da América (EUA)" } }
+);
+
+3. Desenvolva comandos que aprimorem a estutura dos documentos modificando documentos já inseridos no banco de dados (adicionando atributos/valores, removendo atributos)
+
+db.bands.updateMany(
+  {},
+  { $rename: { "ano_formacao": "anoFormacao" } }
+);
+
+db.bands.updateMany(
+  { banda: { $in: ["Megadeth", "Katatonia"] } },
+  {
+    $set: {
+      ativo: true,
+      fonte: "insercao_manual"
+    },
+    $currentDate: { atualizadoEm: true }
+  }
+);
+
+db.bands.updateOne(
+  { banda: "Slayer" },
+  {
+    $set: {
+      ativo: false,
+      fonte: "insercao_manual"
+    },
+    $currentDate: { atualizadoEm: true }
+  }
+);
+
+db.bands.updateOne(
+  { banda: "Katatonia" },
+  { $addToSet: { membros_atuais: "Tecladista Convidado de Mentirinha" } }
+);
+
+db.bands.updateOne(
+  { banda: "Megadeth" },
+  { $pull: { membros_atuais: "Kiko Loureiro" } }
+);
+
+4. Elabore comandos para consultar os documentos inseridos na coleção do banco de dados MongoDB
+
+db.bands.find(
+  { anoFormacao: { $lte: 1985 } },
+  { banda: 1, genero: 1, anoFormacao: 1, _id: 0 }
+);
+
+db.bands.find(
+  { pais: { $ne: "Estados Unidos da América (EUA)" } }
+);
+
+5. Desenvolva comandos para exclusão de documentos da coleção
+
+db.bands.deleteOne(
+  { banda: "Katatonia" }
+);
+
+db.bands.deleteMany(
+  { anoFormacao: { $gte: 1982 } }
+);
+
+db.bands.deleteOne(
+  { _id: 1 }
+);

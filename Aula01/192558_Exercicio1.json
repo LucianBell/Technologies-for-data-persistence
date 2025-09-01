@@ -1,0 +1,83 @@
+{
+  "alunos": [
+    {
+      "matricula": 192558,
+      "nome": "Ana Paula Ferreira",
+      "telefone": "+55 55 98855-1234",
+      "endereco": "Rua das Flores 123, Giruá-RS"
+    },
+    {
+      "matricula": 183490,
+      "nome": "Bruno Silva Costa",
+      "telefone": "+55 51 99777-4567",
+      "endereco": "Av. Independência 987, Marau-RS"
+    },
+    {
+      "matricula": 238943,
+      "nome": "Clara Almeida Souza",
+      "telefone": "+55 51 98512-9090",
+      "endereco": "Rua da Liberdade 45, Passo Fundo-RS"
+    }
+  ],
+
+  "disciplinas": [
+    {
+      "codigo": "INF001",
+      "nome": "Algoritmos e Lógica",
+      "creditos": 4
+    },
+    {
+      "codigo": "INF002",
+      "nome": "Banco de Dados",
+      "creditos": 3
+    },
+    {
+      "codigo": "MAT101",
+      "nome": "Cálculo I",
+      "creditos": 5
+    }
+  ],
+
+  "matriculados": [
+    {
+      "matricula": 192558,
+      "codigo": "INF001",
+      "faltas": 2,
+      "nota": 8.5,
+      "ano": 2025,
+      "semestre": 1
+    },
+    {
+      "matricula": 192558,
+      "codigo": "MAT101",
+      "faltas": 0,
+      "nota": 9.3,
+      "ano": 2025,
+      "semestre": 1
+    },
+    {
+      "matricula": 183490,
+      "codigo": "INF001",
+      "faltas": 3,
+      "nota": 7.0,
+      "ano": 2025,
+      "semestre": 1
+    },
+    {
+      "matricula": 183490,
+      "codigo": "INF002",
+      "faltas": 1,
+      "nota": 6.8,
+      "ano": 2025,
+      "semestre": 1
+    },
+    {
+      "matricula": 238943,
+      "codigo": "INF002",
+      "faltas": 4,
+      "nota": 8.1,
+      "ano": 2025,
+      "semestre": 1
+    }
+  ]
+}

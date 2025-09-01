@@ -1,0 +1,172 @@
+# Lucian Bellini - 192558
+# Exercícios para Fixação MongoDB: Catálogo de Séries de Streaming
+
+## 1. Inserções
+
+### 1.1
+Insira uma nova série no catálogo com os seguintes dados:  
+- _id: 5  
+- nome: "Stranger Things"  
+- plataforma: "Netflix"  
+- personagens: "Eleven", "Mike Wheeler", "Dustin Henderson"  
+- ano_lancamento: 2016  
+- avaliação: 8.8
+
+db.series.insertOne({
+  _id: 5,
+  nome: "Stranger Things",
+  plataforma: "Netflix",
+  personagens: ["Eleven", "Mike Wheeler", "Dustin Henderson"],
+  ano_lancamento: 2016,
+  avaliacao: 8.8
+});
+
+### 1.2
+Insira duas novas séries de uma vez, uma delas deve ser exclusiva da plataforma Disney+, e a outra deve ter avaliação menor que 8.
+
+db.series.insertMany([
+	{
+		_id: 6,
+		nome: "Loki",
+		plataforma: "Disney+",
+		personagens: ["Loki", "Sylvie", "Mobius M. Mobius"],
+		ano_lancamento: 2021,
+		avaliacao: 8.3,
+		exclusivo: true
+	},
+	{
+		_id: 7,
+		nome: "The Defenders",
+		plataforma: "Netflix",
+		personagens: ["Daredevil", "Jessica Jones", "Luke Cage", "Iron Fist"],
+		ano_lancamento: 2017,
+		avaliacao: 7.5
+	}
+]);
+
+## 2. Consultas
+
+### 2.1
+Recupere todas as séries que foram lançadas antes de 2010. Mostre apenas os campos nome e ano_lancamento.  
+
+db.series.find(
+	{ ano_lancamento: {$lt: 2010} },
+	{ nome: 1, ano_lancamento: 1, _id: 0 }
+);
+
+### 2.2
+Encontre as séries que contenham a palavra "Office" no nome.  
+
+db.series.find(
+  { nome: /office/i }
+);
+
+### 2.3
+Liste todas as séries que possuem avaliação maior ou igual a 9 e que estejam disponíveis na plataforma Netflix.  
+
+db.series.find(
+ 	{ avaliacao: { $gte: 9 }, plataforma: "Netflix" }
+);
+
+### 2.4
+Busque as séries que tenham o personagem "Wolverine" no elenco.  
+
+db.series.find(
+	{personagens: {$in: ["Wolverine"]}}
+);
+
+## 3. Atualizações
+
+### 3.1
+Atualize a série "Stranger Things" para adicionar mais dois personagens: "Will Byers" e "Lucas Sinclair".  
+
+db.series.updateOne(
+	{ nome: "Stranger Things" },
+	{
+		$push: {
+			personagens: {
+				$each: ["Will Byers","Lucas Sinclair"]
+			}
+		}
+	}
+);
+
+### 3.2
+Marque todas as séries da plataforma Disney+ como exclusivas (campo `exclusivo: true`).  
+
+db.series.updateMany(
+	{ plataforma: "Disney+" },
+	{
+		$set: {
+			exclusivo: true
+		}
+	}
+);
+
+### 3.3
+Corrija o nome da série que está registrada como "X-Men '97" para "X-Men 97".  
+
+db.series.updateOne(
+	{ nome: "X-Men '97" },
+	{
+		$set: {
+			nome: "X-Men 97"
+		}
+	}
+);
+
+---
+
+## 4. Remoções
+
+### 4.1
+Remova a série que tem _id 3 do catálogo.  
+
+db.series.deleteOne({ _id: 3});
+
+### 4.2
+Remova todas as séries com avaliação menor que 8.5.  
+
+db.series.deleteMany({avaliacao: {$lt: 8.5}});
+
+---
+
+## 5. Desafios extras
+
+### 5.1
+Liste todas as plataformas diferentes que existem no catálogo (sem repetições).
+
+db.series.distinct("plataforma");
+
+### 5.2
+Conte quantas séries existem para cada plataforma e apresente o resultado agrupado.  
+
+db.series.aggregate([
+  {
+    $group: {
+      _id: "$plataforma",
+      qtd_series: { $count: {} }
+    }
+  },
+  {
+	$sort: { qtd_series: -1 }
+  }
+]);
+
+OU (mais direto, descobri pesquisando no google)
+
+db.series.aggregate([
+  { $sortByCount: "$plataforma" }
+])
+
+### 5.3
+Atualize todas as séries lançadas antes de 2005 para adicionar um campo `classico: true`.
+
+db.series.updateMany(
+	{ ano_lancamento: {$lt: 2005}},
+	{
+		$set: {
+			classico: true
+		}
+	}
+);
