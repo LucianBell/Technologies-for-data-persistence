@@ -5,7 +5,8 @@ from rotas import router
 
 async def conectar_com_banco():
  #endereço da uri do mongo
- db = MongoClient("mongodb://localhost:27017/")
+#  db = MongoClient("mongodb://localhost:27017/")
+ db = MongoClient("mongodb+srv://lucianbell1:lucianbell1@cluster0.gpjckmf.mongodb.net/")
  print(db)
  return db
 
