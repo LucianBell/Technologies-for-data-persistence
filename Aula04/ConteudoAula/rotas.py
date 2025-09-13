@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Request, Body
 from models.series import Serie
 from bson import ObjectId
 from typing import List
@@ -181,15 +181,20 @@ async def eh_exclusivo_ou_nao(exclusivo: bool, request: Request):
     return {"series": series}
 
 ## $inc - Incrementar ano de lançamento
-@router.post("/aumenta_ano")
-async def aumentar_ano(request: Request, id_serie: str, qtd_anos: int):
+@router.put("/aumenta_ano/{id_serie}")
+                                                        # Body vindo do FastAPI para indicar que param. vem do body da requisição
+                                                        # os ... significam que o campo é obrigatório no corpo
+async def aumentar_ano(id_serie: str, request: Request, qtd_anos: int = Body(...)):
+    print(qtd_anos)
     collection = request.app.db.series
     _serie_id = ObjectId(id_serie)
+
     result = collection.update_one(
         {"_id": _serie_id},
         {"$inc": {"ano_lancamento": qtd_anos}}
     )
-    return {"series_atualizadas": result.modified_count}
+
+    return {"serie_atualizada": result.modified_count}
 
 ## $push - Adicionar personagem
 @router.post("/adicionar_personagem")
@@ -199,8 +204,8 @@ async def adicionar_personagem(id_serie: str, personagem: str, request: Request)
         {"_id": ObjectId(id_serie)},
         {"$push": {"personagens": personagem}}
     )
-    if resultado.modified_count == 1:
-        return {"mensagem": f"Personagem '{personagem}' adicionado com sucesso."}
+    
+    return {"mensagem": f"Personagem '{personagem}' adicionado com sucesso."}
 
 ## $pull - Remover personagem
 @router.post("/remover_personagem")
@@ -210,8 +215,8 @@ async def remover_personagem(id_serie: str, personagem: str, request: Request):
         {"_id": ObjectId(id_serie)},
         {"$pull": {"personagens": personagem}}
     )
-    if resultado.modified_count == 1:
-        return {"mensagem": f"Personagem '{personagem}' removido com sucesso."}
+    
+    return {"mensagem": f"Personagem '{personagem}' removido com sucesso."}
 
 ## UPSERT - Atualizar ou inserir lista de personagens
 @router.post("/atualizar_ou_inserir_personagens")
@@ -223,6 +228,7 @@ async def upsert_personagens(id_serie: str, personagens: list[str], request: Req
         upsert=True
     )
 
+    # Tratando a mensagem de saída (se não fica complicado entender o que foi feito e qual o id):
     if resultado.matched_count == 1:
         return {"mensagem": "Lista de personagens atualizada com sucesso."}
     elif resultado.upserted_id:

@@ -1,0 +1,14 @@
+{
+    "_id": "Formato padrão do MongoDB. Gera identificadores únicos, automáticos e distribuídos, evitando colisões.",
+    "nome_item": "Nome do item em questão. Jamais será nenhum tipo de número isolado ou caractere isolado.",
+    "categoria": "Será um array de strings. Visto que, uma categoria só pode ser definida por uma string e um instrumento pode se encaixar em mais de uma (ex.: Guitarra, instrumento de corda e luxo [caso for uma Gibson])",
+    "marca_fabricante": "Nome da fabricante. Jamais será nenhum tipo de número isolado ou caractere isolado.",
+    "valor": "Valor monetário do item. Necessário permitir casas decimais (ex.: 1199.90).",
+    "quantidade_estoque": "Quantidade disponível no estoque. Sempre representada como número inteiro, já que não faz sentido ter frações de unidade.",
+    "avaliacoes": {
+        "usuario": "Nome ou identificador do usuário que realizou a avaliação. Representado como string.",
+        "nota": "Avaliação numérica em escala definida (no nosso caso, de 1 a 5). Deve ser inteiro, pois não faz sentido nota fracionada neste contexto (imaginar avaliação com estrelas).",
+        "comentario": "Texto livre do usuário descrevendo sua experiência com o produto. Naturalmente uma string.",
+        "data": "Data e hora em que a avaliação foi registrada. O tipo datetime permite ordenação cronológica e cálculos de tempo."
+    }
+}

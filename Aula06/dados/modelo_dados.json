@@ -1,0 +1,14 @@
+{
+    "_id": "ObjectId",
+    "nome_item": "string",
+    "categoria": ["strings"],
+    "marca_fabricante": "string",
+    "valor": "float",
+    "quantidade_estoque": "int",
+    "avaliacoes": {
+        "usuario": "string",
+        "nota": "int",
+        "comentario": "string",
+        "data": "datetime"
+    }
+}
